@@ -51,7 +51,7 @@ Motion: the hero ledger count on load, nothing else loops. Signature: the ruled 
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;font-family:"Work Sans",system-ui,sans-serif;background:var(--ground);color:var(--ink);font-size:16px;line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{margin:0;font-family:"Work Sans",system-ui,sans-serif;background:var(--ground);color:var(--ink);font-size:16px;line-height:1.65;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:Bitter,Georgia,serif;margin:0;text-wrap:balance}
 h1{font-size:clamp(2.6rem,6vw,4.2rem);line-height:1.02;letter-spacing:-.02em;font-weight:800}
 h2{font-size:clamp(1.8rem,3.6vw,2.5rem);line-height:1.12;letter-spacing:-.015em;font-weight:700}
@@ -88,7 +88,7 @@ header{position:sticky;top:0;z-index:50;background:var(--glass-bg);backdrop-filt
 [data-theme="dark"] .logo-mark{color:#221C12}
 .logo-text{display:flex;flex-direction:column;line-height:1.15}
 .logo-name{font-family:Bitter,serif;font-weight:800;font-size:1.25rem;color:var(--ink)}
-.logo small{font-family:"JetBrains Mono",monospace;font-size:.62rem;font-weight:500;color:var(--muted);letter-spacing:.02em}
+.logo small{font-family:"JetBrains Mono",monospace;font-size:.78rem;font-weight:500;color:var(--muted);letter-spacing:.02em}
 .navlinks{display:flex;gap:2px;align-items:center}
 .navlinks a{padding:10px 11px;font-size:.9rem;font-weight:600;color:var(--muted);border-radius:4px;transition:color .15s var(--ease),background .15s var(--ease);min-height:44px;display:inline-flex;align-items:center}
 .navlinks a:hover{color:var(--ink);background:var(--accent-soft)}
@@ -133,7 +133,7 @@ header{position:sticky;top:0;z-index:50;background:var(--glass-bg);backdrop-filt
 .hero h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.24;letter-spacing:.01em;text-transform:uppercase}
 .hero-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:48px;align-items:start}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:32px}}
-.hero-status{font-family:"JetBrains Mono",monospace;font-size:.8rem;color:var(--ink);display:inline-flex;align-items:center;gap:8px;background:var(--glass-bg);backdrop-filter:blur(10px) saturate(140%);-webkit-backdrop-filter:blur(10px) saturate(140%);border:1px solid var(--glass-border);border-radius:999px;padding:6px 12px;box-shadow:0 4px 16px rgba(32,26,18,.10)}
+.hero-status{font-family:"JetBrains Mono",monospace;font-size:.8rem;color:var(--ink);display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--glass-bg);backdrop-filter:blur(10px) saturate(140%);-webkit-backdrop-filter:blur(10px) saturate(140%);border:1px solid var(--glass-border);border-radius:999px;padding:6px 12px;box-shadow:0 4px 16px rgba(32,26,18,.10)}
 .status-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0}
 .hero h1{margin-top:16px}
 .hero h1 .hl-line{display:block;animation:heroLine .5s var(--ease) both}
@@ -151,13 +151,13 @@ header{position:sticky;top:0;z-index:50;background:var(--glass-bg);backdrop-filt
 .ledger{border:1.5px solid var(--ink);background:var(--glass-bg);backdrop-filter:blur(var(--glass-blur)) saturate(140%);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(140%);border-radius:16px;padding:20px;box-shadow:0 12px 32px rgba(32,26,18,.12)}
 .ledger-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:10px}
 .ledger-head b{font-family:Bitter,serif;font-size:1.05rem}
-.ledger-head span{font-family:"JetBrains Mono",monospace;font-size:.7rem;color:var(--muted)}
+.ledger-head span{font-family:"JetBrains Mono",monospace;font-size:.78rem;color:var(--muted)}
 .ledger-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
 .ledger-row:last-of-type{border-bottom:0}
 .ledger-row .k{font-size:.9rem;color:var(--muted);font-weight:500}
 .ledger-row .v{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:1.3rem;color:var(--ochre);white-space:nowrap}
 .ledger-row .v.green{color:var(--accent)}
-.ledger-key{font-family:"JetBrains Mono",monospace;font-size:.72rem;color:var(--muted);padding-top:12px}
+.ledger-key{font-family:"JetBrains Mono",monospace;font-size:.78rem;color:var(--muted);padding-top:12px}
 .ledger-key b{color:var(--ochre)}
 .ledger-key .g{color:var(--accent)}
 /* The mark, animated (30 Nov 2026): a spinning Q/Y coin that floats — the static cube is gone */
@@ -197,7 +197,7 @@ header{position:sticky;top:0;z-index:50;background:var(--glass-bg);backdrop-filt
 .hero-visual{display:block;max-width:560px;margin-top:40px}
 .hv-portrait{background:var(--card);border:1.5px solid var(--ink);border-radius:16px;padding:20px 22px}
 .hv-portrait h2{font-size:1.05rem;letter-spacing:.02em;text-transform:uppercase}
-.hv-portrait .hv-sub{font-family:"JetBrains Mono",monospace;font-size:.72rem;color:var(--muted);margin-top:6px}
+.hv-portrait .hv-sub{font-family:"JetBrains Mono",monospace;font-size:.78rem;color:var(--muted);margin-top:6px}
 .hv-maker{display:flex;gap:16px;align-items:flex-start;margin-top:16px}
 .hv-maker .avatar{margin-bottom:0}
 .hv-maker p{color:var(--muted);font-size:.92rem;line-height:1.6;margin-top:6px}
@@ -230,7 +230,7 @@ header{position:sticky;top:0;z-index:50;background:var(--glass-bg);backdrop-filt
 .proof-table{border:1.5px solid var(--ink);background:var(--card);border-radius:16px;overflow:hidden}
 .proof-row{display:grid;grid-template-columns:220px 1fr;gap:16px;padding:14px 20px;border-bottom:1px solid var(--line);align-items:baseline}
 .proof-row:last-child{border-bottom:0}
-.proof-row.head{background:var(--soft);font-family:"JetBrains Mono",monospace;font-size:.75rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.proof-row.head{background:var(--soft);font-family:"JetBrains Mono",monospace;font-size:.8rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .proof-row .sk{font-weight:700;font-size:.95rem}
 .proof-row .pf{color:var(--muted);font-size:.92rem;line-height:1.6}
 .proof-row .pf b{color:var(--ink)}
@@ -305,7 +305,7 @@ section:nth-of-type(even){background:var(--surface)}
 .prod .p-icon svg{width:22px;height:22px}
 .prod h3{font-size:1.25rem}
 .prod p{color:var(--muted);font-size:.95rem;flex:1;line-height:1.6}
-.prod .cat{font-family:"JetBrains Mono",monospace;font-size:.72rem;color:var(--ochre);font-weight:700}
+.prod .cat{font-family:"JetBrains Mono",monospace;font-size:.78rem;color:var(--ochre);font-weight:700}
 .prod a{font-weight:700;font-size:.95rem;color:var(--accent);display:inline-flex;align-items:center;gap:6px;border-radius:4px;width:fit-content;margin-top:auto}
 .prod a svg{width:16px;height:16px}
 .prod a:hover{text-decoration:underline;text-underline-offset:3px}
@@ -331,7 +331,7 @@ section:nth-of-type(even){background:var(--surface)}
 .prod-shot .chrome i{width:8px;height:8px;border-radius:50%;background:var(--line-strong);flex-shrink:0}
 .prod-shot .chrome i:first-child{background:var(--ochre)}
 .prod-shot .chrome i:nth-child(2){background:var(--accent)}
-.prod-shot .chrome span{font-family:"JetBrains Mono",monospace;font-size:.72rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prod-shot .chrome span{font-family:"JetBrains Mono",monospace;font-size:.78rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .prod-shot img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 @media(max-width:480px){.prod-shot{margin:-22px -22px 12px}}
 .note{font-size:.9rem;color:var(--muted)}
@@ -402,6 +402,7 @@ textarea{min-height:112px;resize:vertical}
 .field-err{display:none;font-size:.85rem;color:var(--err);font-weight:600;margin-top:6px}
 .field-err.show{display:block}
 .form-note{font-size:.88rem;color:var(--muted);margin-top:12px}
+.form-note.ok{color:var(--accent);font-weight:700}
 .contact-elsewhere a{color:var(--accent);font-weight:700}
 .contact-elsewhere a:hover{text-decoration:underline;text-underline-offset:3px}
 /* ===== Footer — a dark ink close: the page ends on the name, not on a pale block ===== */
@@ -412,7 +413,7 @@ footer{border-top:2px solid var(--ink);background:radial-gradient(640px 320px at
 .foot-brand .logo small{color:var(--foot-muted)}
 .foot-brand p{max-width:44ch;line-height:1.65}
 .foot-brand p + p{margin-top:10px}
-.foot h3{font-family:"JetBrains Mono",monospace;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--foot-ink);margin-bottom:12px}
+.foot h3{font-family:"JetBrains Mono",monospace;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--foot-ink);margin-bottom:12px}
 .foot ul{list-style:none;margin:0;padding:0}
 .foot ul a{display:inline-flex;align-items:center;min-height:44px;padding:6px 0;font-weight:600;color:var(--foot-muted);border-radius:4px}
 .foot ul a:hover{color:var(--foot-ink);text-decoration:underline;text-underline-offset:3px}
@@ -453,9 +454,11 @@ body.locked .status-strip,body.locked header,body.locked main,body.locked footer
 .login-hint b{font-family:"JetBrains Mono",monospace;font-size:.85rem}
 .login-err{display:none;font-size:.88rem;color:var(--err);font-weight:600;margin-top:12px;background:var(--err-soft);padding:10px 12px;border-radius:4px}
 .login-err.show{display:block}
+.login-ok{display:none;font-size:.88rem;color:var(--accent);font-weight:700;margin-top:12px;background:var(--accent-soft);padding:10px 12px;border-radius:4px}
+.login-ok.show{display:block}
 .demo-btn{width:100%;margin-top:14px;min-height:48px;border-radius:6px;border:1.5px solid var(--line-strong);background:transparent;color:var(--ink);font-weight:700;font-size:.95rem;transition:border-color .15s var(--ease),background .15s var(--ease)}
 .demo-btn:hover{border-color:var(--accent);background:var(--accent-soft)}
-.free-badge{display:inline-flex;align-items:center;gap:6px;font-family:"JetBrains Mono",monospace;font-size:.72rem;font-weight:700;letter-spacing:.02em;background:var(--accent);color:#FFFDF7;padding:6px 10px;border-radius:4px;white-space:nowrap}
+.free-badge{display:inline-flex;align-items:center;gap:6px;font-family:"JetBrains Mono",monospace;font-size:.78rem;font-weight:700;letter-spacing:.02em;background:var(--accent);color:#FFFDF7;padding:6px 10px;border-radius:4px;white-space:nowrap}
 [data-theme="dark"] .free-badge{color:#221C12}
 .hero-free{margin-top:18px}
 .logout-btn{min-height:44px;padding:0 14px;border-radius:6px;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);font-weight:700;font-size:.88rem;transition:background .15s var(--ease),border-color .15s var(--ease)}
@@ -482,7 +485,7 @@ body.locked .status-strip,body.locked header,body.locked main,body.locked footer
 @media(max-width:480px){
   h1{font-size:2.35rem;line-height:1.08}
   .hero .lead{font-size:1.05rem;line-height:1.65}
-  .hero-status{font-size:.82rem;line-height:1.5}
+  .hero-status{font-size:.82rem;line-height:1.5;flex-wrap:wrap;border-radius:12px}
   /* Long free-badge sentences wrap instead of overflowing the screen */
   .free-badge{white-space:normal;line-height:1.45}
   /* Ledger meta rows stack: label above value, nothing squeezed sideways */
@@ -490,7 +493,7 @@ body.locked .status-strip,body.locked header,body.locked main,body.locked footer
   .hero-meta dd{text-align:left}
   /* Stock sheet breathes: coin stacks above its note, figures a touch smaller */
   .ledger{padding:16px}
-  .ledger-head span{font-size:.75rem}
+  .ledger-head span{font-size:.8rem}
   .coin-zone{flex-direction:column;align-items:flex-start;gap:2px}
   .coin-wrap{padding:10px 6px}
   .ledger-row .v{font-size:1.15rem}
@@ -538,6 +541,7 @@ body.locked .status-strip,body.locked header,body.locked main,body.locked footer
       <input id="loginPw" name="loginPw" type="password" autocomplete="current-password" placeholder="Your password" aria-describedby="loginErr">
     </div>
     <p class="login-err" id="loginErr" role="alert"></p>
+    <p class="login-ok" id="loginOk" role="status"></p>
     <button class="btn btn-primary" type="submit" style="width:100%;margin-top:20px">Sign in</button>
     <button class="demo-btn" type="button" id="demoLoginBtn">Use demo login — fill both fields for me</button>
     <div class="login-hint">Hint: the demo ID is <b>quantumyam-hritik</b>. Tap “Use demo login” and it fills the ID and password for you, then press Sign in.</div>
@@ -1351,6 +1355,7 @@ function formIssues(){
   return n;
 }
 function updateFormNote(){
+  formNote.classList.remove('ok');
   var n = formIssues();
   formNote.textContent = n === 0 ? FORM_NOTE_OK : (n === 1 ? 'One quick fix above, then the message is ready to send.' : n + ' quick fixes above, then the message is ready to send.');
 }
@@ -1371,7 +1376,8 @@ form.addEventListener('submit', function(e){
   var subject = encodeURIComponent('QuantumYam — ' + t + ' (from ' + n + ')');
   var body = encodeURIComponent(m + '\n\n— ' + n + (em ? '\nReply to: ' + em : ''));
   window.location.href = 'mailto:?subject=' + subject + '&body=' + body;
-  formNote.textContent = 'Opening your email app with the message ready to send.';
+  formNote.classList.add('ok');
+  formNote.textContent = 'Your email app should now open with the message ready — add the recipient there and press send. Nothing has been sent from this page yet.';
 });
 
 /* ---------- Login gate (in-session only — nothing is stored) ---------- */
@@ -1383,6 +1389,7 @@ var loginForm = document.getElementById('loginForm');
 var loginIdInput = document.getElementById('loginId');
 var loginPwInput = document.getElementById('loginPw');
 var loginErr = document.getElementById('loginErr');
+var loginOk = document.getElementById('loginOk');
 function showLoginError(msg){
   loginErr.textContent = msg;
   loginErr.classList.add('show');
@@ -1392,6 +1399,8 @@ document.getElementById('demoLoginBtn').addEventListener('click', function(){
   loginPwInput.value = LOGIN_PW;
   loginErr.classList.remove('show');
   loginErr.textContent = '';
+  loginOk.classList.remove('show');
+  loginOk.textContent = '';
   loginPwInput.focus();
 });
 loginForm.addEventListener('submit', function(e){
@@ -1411,11 +1420,17 @@ loginForm.addEventListener('submit', function(e){
   }
   loggedIn = true;
   loginErr.classList.remove('show');
-  document.body.classList.remove('locked');
-  loginGate.setAttribute('hidden', '');
-  window.scrollTo(0, 0);
-  var mainEl = document.getElementById('main');
-  if(mainEl){ mainEl.setAttribute('tabindex', '-1'); mainEl.focus({ preventScroll: true }); }
+  loginErr.textContent = '';
+  loginOk.textContent = 'Signed in — welcome to QuantumYam.';
+  loginOk.classList.add('show');
+  /* Let the success message be seen before the gate closes. */
+  setTimeout(function(){
+    document.body.classList.remove('locked');
+    loginGate.setAttribute('hidden', '');
+    window.scrollTo(0, 0);
+    var mainEl = document.getElementById('main');
+    if(mainEl){ mainEl.setAttribute('tabindex', '-1'); mainEl.focus({ preventScroll: true }); }
+  }, 900);
 });
 function doLogout(){
   loggedIn = false;
@@ -1423,6 +1438,8 @@ function doLogout(){
   loginPwInput.value = '';
   loginErr.classList.remove('show');
   loginErr.textContent = '';
+  loginOk.classList.remove('show');
+  loginOk.textContent = '';
   document.body.classList.add('locked');
   loginGate.removeAttribute('hidden');
   window.scrollTo(0, 0);
