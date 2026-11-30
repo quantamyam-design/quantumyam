@@ -32,6 +32,9 @@ Motion: the hero ledger count on load, nothing else loops. Signature: the ruled 
   --card:#FFFFFF; --soft:#F6F6F6; --status-strip:#1C1C1C;
   --foot-bg:#201A12; --foot-ink:#F5F0E6; --foot-muted:#C9BFA9; --foot-line:rgba(245,240,230,.22);
   --header-bg:#F5F0E6;
+  --glass-bg:rgba(245,240,230,.72); --glass-border:rgba(32,26,18,.14); --glass-blur:12px;
+  --glass-dark-bg:rgba(32,26,18,.55); --glass-dark-border:rgba(245,240,230,.25);
+  --wash-ochre:rgba(138,95,11,.20); --wash-green:rgba(32,92,63,.16);
   --err:#B3261E; --err-soft:rgba(179,38,30,.08);
   --ease:cubic-bezier(.25,.46,.45,.94);
 }
@@ -41,6 +44,9 @@ Motion: the hero ledger count on load, nothing else loops. Signature: the ruled 
   --ochre:#D9A83F; --accent-soft:#2E3B2A;
   --card:#2A2317; --soft:#262019; --status-strip:#1C1C1C;
   --header-bg:#221C12;
+  --glass-bg:rgba(42,35,23,.72); --glass-border:rgba(240,231,210,.16);
+  --glass-dark-bg:rgba(20,16,10,.55); --glass-dark-border:rgba(240,231,210,.25);
+  --wash-ochre:rgba(217,168,63,.14); --wash-green:rgba(143,203,166,.12);
   --err:#F0A49E; --err-soft:rgba(240,164,158,.1);
 }
 *{box-sizing:border-box}
@@ -62,11 +68,14 @@ img,svg{display:block}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
 .skip-link{position:fixed;top:-64px;left:16px;z-index:100;background:var(--accent);color:var(--ground);padding:12px 20px;border-radius:0 0 6px 6px;font-weight:700;transition:top .2s var(--ease)}
 .skip-link:focus{top:0}
+@media(max-width:640px){:root{--glass-blur:10px}}
 /* ===== Status strip — Zarf's black bar, adapted: one portfolio truth, never a sale ===== */
 .status-strip{background:var(--status-strip);color:#FFFFFF;text-align:center;font-size:.85rem;font-weight:600;letter-spacing:.01em;min-height:38px;display:flex;align-items:center;justify-content:center;padding:9px 16px;line-height:1.4}
 .status-strip .mono{font-size:.82rem}
-/* ===== Header — a ruled ledger top line, no glass, no blur; sticky, strip scrolls away ===== */
-header{position:sticky;top:0;z-index:50;background:var(--header-bg);border-bottom:2px solid var(--ink)}
+/* ===== Header — frosted ledger glass (glass demo, 30 Nov 2026): parchment-tinted, blur 12px; page scrolling under stays legible ===== */
+header{position:sticky;top:0;z-index:50;background:var(--glass-bg);backdrop-filter:blur(var(--glass-blur)) saturate(140%);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(140%);border-bottom:2px solid var(--ink)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){header{background:var(--header-bg)}}
+@media (prefers-reduced-transparency:reduce){header{background:var(--header-bg);backdrop-filter:none;-webkit-backdrop-filter:none}}
 /* ===== Reading progress — a ruled ledger line that fills as the page is read ===== */
 .read-progress{height:3px;background:var(--line)}
 .read-progress span{display:block;height:100%;width:0;background:var(--accent);transition:width .12s linear}
@@ -111,11 +120,16 @@ header{position:sticky;top:0;z-index:50;background:var(--header-bg);border-botto
 .btn-outline{background:transparent;border-color:var(--line-strong);color:var(--ink)}
 .btn-outline:hover{border-color:var(--accent);color:var(--accent)}
 /* ===== Hero — wide ledger column + margin column ===== */
-.hero{padding:48px 0 0;border-bottom:1px solid var(--line)}
+.hero{padding:48px 0 0;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;z-index:0;pointer-events:none;border-radius:50%}
+.hero::before{width:560px;height:560px;top:-160px;right:-80px;background:radial-gradient(closest-side,var(--wash-ochre),transparent)}
+.hero::after{width:520px;height:520px;bottom:-220px;left:-140px;background:radial-gradient(closest-side,var(--wash-green),transparent)}
+.hero>*{position:relative;z-index:1}
+@media(max-width:900px){.hero::before{width:360px;height:360px;top:-120px;right:-60px}.hero::after{width:340px;height:340px;bottom:-160px;left:-100px}}
 .hero h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.24;letter-spacing:.01em;text-transform:uppercase}
 .hero-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:48px;align-items:start}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:32px}}
-.hero-status{font-family:"JetBrains Mono",monospace;font-size:.8rem;color:var(--muted);display:flex;align-items:center;gap:8px}
+.hero-status{font-family:"JetBrains Mono",monospace;font-size:.8rem;color:var(--ink);display:inline-flex;align-items:center;gap:8px;background:var(--glass-bg);backdrop-filter:blur(10px) saturate(140%);-webkit-backdrop-filter:blur(10px) saturate(140%);border:1px solid var(--glass-border);border-radius:999px;padding:6px 12px;box-shadow:0 4px 16px rgba(32,26,18,.10)}
 .status-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0}
 .hero h1{margin-top:16px}
 .hero .lead{font-size:1.125rem;line-height:1.7;color:var(--muted);max-width:56ch;margin-top:20px}
@@ -126,7 +140,7 @@ header{position:sticky;top:0;z-index:50;background:var(--header-bg);border-botto
 .hero-meta dt{color:var(--muted);font-weight:500}
 .hero-meta dd{margin:0;font-weight:600;text-align:right}
 /* Margin column: the stock sheet */
-.ledger{border:1.5px solid var(--ink);background:var(--card);border-radius:16px;padding:20px}
+.ledger{border:1.5px solid var(--ink);background:var(--glass-bg);backdrop-filter:blur(var(--glass-blur)) saturate(140%);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(140%);border-radius:16px;padding:20px;box-shadow:0 12px 32px rgba(32,26,18,.12)}
 .ledger-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:10px}
 .ledger-head b{font-family:Bitter,serif;font-size:1.05rem}
 .ledger-head span{font-family:"JetBrains Mono",monospace;font-size:.7rem;color:var(--muted)}
@@ -138,18 +152,17 @@ header{position:sticky;top:0;z-index:50;background:var(--header-bg);border-botto
 .ledger-key{font-family:"JetBrains Mono",monospace;font-size:.72rem;color:var(--muted);padding-top:12px}
 .ledger-key b{color:var(--ochre)}
 .ledger-key .g{color:var(--accent)}
-.cube-zone{display:flex;align-items:center;gap:20px;padding:16px 0 4px;border-bottom:1px solid var(--line)}
-.cube-wrap{perspective:700px;flex-shrink:0;padding:14px;filter:drop-shadow(0 10px 12px rgba(32,26,18,.18))}
-.cube{width:92px;height:92px;position:relative;transform-style:preserve-3d;transform:rotateX(-18deg) rotateY(-26deg)}
-.face{position:absolute;inset:0;border:1.5px solid var(--ink);background:var(--accent);display:grid;place-items:center;font-family:Bitter,serif;font-weight:800;font-size:1.7rem;color:#F5F0E6}
-.face:nth-child(1){transform:translateZ(46px)}
-.face:nth-child(2){transform:rotateY(90deg) translateZ(46px);background:#2A6B4A}
-.face:nth-child(3){transform:rotateY(180deg) translateZ(46px);background:#17452E}
-.face:nth-child(4){transform:rotateY(-90deg) translateZ(46px);background:#2A6B4A}
-.face:nth-child(5){transform:rotateX(90deg) translateZ(46px);background:#35785A}
-.face:nth-child(6){transform:rotateX(-90deg) translateZ(46px);background:#17452E}
-.cube-note{font-size:.85rem;color:var(--muted);line-height:1.55}
-.cube-note b{color:var(--ink);font-family:Bitter,serif;font-size:.95rem;display:block;margin-bottom:2px}
+/* The mark, animated (30 Nov 2026): a spinning Q/Y coin that floats — the static cube is gone */
+.coin-zone{display:flex;align-items:center;gap:20px;padding:16px 0 4px;border-bottom:1px solid var(--line)}
+.coin-wrap{perspective:700px;flex-shrink:0;padding:14px;filter:drop-shadow(0 10px 12px rgba(32,26,18,.18));animation:coinFloat 3.2s ease-in-out infinite}
+.coin{width:92px;height:92px;position:relative;transform-style:preserve-3d;animation:coinSpin 6s linear infinite}
+.coin .face{position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-family:Bitter,serif;font-weight:800;font-size:2.4rem;color:#F5F0E6;background:var(--accent);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.coin .face.back{transform:rotateY(180deg);background:#17452E}
+@keyframes coinSpin{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+@keyframes coinFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){.coin,.coin-wrap{animation:none}}
+.coin-note{font-size:.85rem;color:var(--muted);line-height:1.55}
+.coin-note b{color:var(--ink);font-family:Bitter,serif;font-size:.95rem;display:block;margin-bottom:2px}
 /* QUBI — the tally-keeper: an 84px character with 3 poses (idle / counting / celebrating) */
 .qubi{display:flex;gap:14px;margin-top:20px;border-top:1px dashed var(--line-strong);padding-top:16px;align-items:flex-start}
 .qubi-face{width:84px;height:96px;flex-shrink:0}
@@ -251,6 +264,12 @@ section{padding:72px 0;border-bottom:1px solid var(--line)}
 .prod-search input{flex:1;min-width:0}
 .prod-search .clear-btn{min-height:48px;padding:0 16px;border-radius:6px;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);font-weight:700;font-size:.9rem;transition:border-color .15s var(--ease),color .15s var(--ease)}
 .prod-search .clear-btn:hover{border-color:var(--accent);color:var(--accent)}
+/* Product sort — same ledger styling as the filter buttons */
+.prod-sort{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.prod-sort label{font-size:.9rem;font-weight:700;margin:0}
+.prod-sort select{width:auto;min-width:220px;flex:1}
+.prod-sort .kbd-hint{font-size:.85rem;color:var(--muted)}
+.prod-sort kbd{font-family:"JetBrains Mono",monospace;font-size:.78rem;border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:4px;padding:2px 7px;background:var(--surface);color:var(--ink)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .prod-empty{font-size:.95rem;color:var(--muted);margin:0 0 16px}
 .prod-empty button{background:none;border:0;padding:0;color:var(--accent);font-weight:700;font-size:inherit;text-decoration:underline;text-underline-offset:3px;min-height:44px;cursor:pointer}
@@ -363,7 +382,7 @@ textarea{min-height:112px;resize:vertical}
 .contact-elsewhere a{color:var(--accent);font-weight:700}
 .contact-elsewhere a:hover{text-decoration:underline;text-underline-offset:3px}
 /* ===== Footer — a dark ink close: the page ends on the name, not on a pale block ===== */
-footer{border-top:2px solid var(--ink);background:var(--foot-bg);color:var(--foot-muted);padding:44px 0 28px;font-size:.92rem}
+footer{border-top:2px solid var(--ink);background:radial-gradient(640px 320px at 72% 0%,rgba(138,95,11,.16),transparent),var(--foot-bg);color:var(--foot-muted);padding:44px 0 28px;font-size:.92rem}
 .foot-grid{display:grid;grid-template-columns:1.5fr 1.1fr 1fr 1fr;gap:32px 40px}
 .foot-brand .logo{margin-bottom:12px}
 .foot-brand .logo-name{color:var(--foot-ink)}
@@ -379,7 +398,7 @@ footer{border-top:2px solid var(--ink);background:var(--foot-bg);color:var(--foo
 .foot .github-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;color:#A9DCC0;border-radius:4px}
 .foot .github-link:hover{text-decoration:underline;text-underline-offset:3px}
 .foot .github-link svg{width:18px;height:18px;flex-shrink:0}
-.foot-cta{display:flex;justify-content:space-between;align-items:center;gap:20px 28px;flex-wrap:wrap;border:1px solid var(--foot-line);border-radius:16px;padding:20px 24px;margin-bottom:36px}
+.foot-cta{display:flex;justify-content:space-between;align-items:center;gap:20px 28px;flex-wrap:wrap;border:1px solid var(--glass-dark-border);border-radius:16px;padding:20px 24px;margin-bottom:36px;background:var(--glass-dark-bg);backdrop-filter:blur(var(--glass-blur)) saturate(140%);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(140%);box-shadow:0 12px 32px rgba(0,0,0,.25)}
 .foot-cta p{color:var(--foot-ink);max-width:62ch;line-height:1.6}
 .foot-cta p b{font-family:Bitter,serif;font-size:1.05rem}
 .foot-cta .btn{flex-shrink:0}
@@ -445,15 +464,17 @@ body.locked .status-strip,body.locked header,body.locked main,body.locked footer
   /* Ledger meta rows stack: label above value, nothing squeezed sideways */
   .hero-meta div{flex-direction:column;gap:2px;padding:10px 0}
   .hero-meta dd{text-align:left}
-  /* Stock sheet breathes: cube stacks above its note, figures a touch smaller */
+  /* Stock sheet breathes: coin stacks above its note, figures a touch smaller */
   .ledger{padding:16px}
   .ledger-head span{font-size:.75rem}
-  .cube-zone{flex-direction:column;align-items:flex-start;gap:2px}
-  .cube-wrap{padding:10px 6px}
+  .coin-zone{flex-direction:column;align-items:flex-start;gap:2px}
+  .coin-wrap{padding:10px 6px}
   .ledger-row .v{font-size:1.15rem}
   .qubi{align-items:flex-start}
   /* Filters become a tidy two-per-row grid, every button a full 44px+ target */
   .filter-btn{flex:1 1 44%;padding:10px 12px;line-height:1.35}
+  /* Sort select goes full width on phones so the row never squeezes sideways */
+  .prod-sort select{flex:1 1 100%;min-width:0}
   /* Product links get a real tap target */
   .prod{padding:22px 20px}
   .prod a{min-height:44px;padding:8px 0}
@@ -467,6 +488,7 @@ body.locked .status-strip,body.locked header,body.locked main,body.locked footer
   .login-card{padding:26px 20px}
   .foot-bottom{gap:14px}
 }
+@media (prefers-reduced-transparency:reduce){.hero-status,.ledger,.foot-cta{backdrop-filter:none;-webkit-backdrop-filter:none}.ledger{background:var(--card)}.foot-cta{background:transparent}}
 @media print{header,.cta-row,.qubi,form.ledger-form,.login-gate{display:none!important}body{background:#fff;color:#000}}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -539,9 +561,9 @@ body.locked .status-strip,body.locked header,body.locked main,body.locked footer
       <div>
         <div class="ledger" aria-label="Stock sheet summary">
           <div class="ledger-head"><b>Stock sheet</b><span>RELIANCE SOLAR · 6 MO</span></div>
-          <div class="cube-zone">
-            <div class="cube-wrap" aria-hidden="true"><div class="cube"><div class="face">Q</div><div class="face">Y</div><div class="face">Q</div><div class="face">Y</div><div class="face">Q</div><div class="face">Y</div></div></div>
-            <p class="cube-note"><b>The cube stays still.</b>It is the QuantumYam mark — counted, not spinning. QUBI keeps the tally below.</p>
+          <div class="coin-zone">
+            <div class="coin-wrap" aria-hidden="true"><div class="coin"><div class="face">Q</div><div class="face back">Y</div></div></div>
+            <p class="coin-note"><b>The mark keeps moving.</b> It spins and floats — counted, not still. QUBI keeps the tally below.</p>
           </div>
           <div class="ledger-row"><span class="k">Inventory handled</span><span class="v">₹25 Cr</span></div>
           <div class="ledger-row"><span class="k">SKUs tracked</span><span class="v">50+</span></div>
@@ -678,6 +700,16 @@ body.locked .status-strip,body.locked header,body.locked main,body.locked footer
       <label class="sr-only" for="prodSearch">Search products</label>
       <input type="search" id="prodSearch" placeholder="Search products — try “AI”, “room”, “POS” or “travel”…" autocomplete="off">
       <button class="clear-btn" type="button" id="prodSearchClear" hidden>Clear</button>
+    </div>
+    <div class="prod-sort">
+      <label for="prodSort">Sort products</label>
+      <select id="prodSort">
+        <option value="featured" selected>Featured first</option>
+        <option value="name-asc">Name A–Z</option>
+        <option value="name-desc">Name Z–A</option>
+        <option value="cat">By category</option>
+      </select>
+      <span class="kbd-hint">Tip: press <kbd>/</kbd> anywhere to jump to product search.</span>
     </div>
     <div class="bento" id="bento">
       <article class="prod s4 br featured" data-cat="ai">
@@ -1212,6 +1244,49 @@ function clearProdSearch(){
 }
 prodSearchClear.addEventListener('click', clearProdSearch);
 document.getElementById('prodEmptyClear').addEventListener('click', clearProdSearch);
+
+/* ---------- Product sort (choice saved in this browser) + "/" shortcut to search ----------
+   Sort reorders the cards in the bento grid, then re-applies the filter/search
+   so the visible count stays right. "/" is ignored while typing, and while
+   the login gate is up (the page is locked then). */
+var prodSort = document.getElementById('prodSort');
+var bentoEl = document.getElementById('bento');
+prods.forEach(function(p, i){ p.setAttribute('data-orig', i); });
+var CAT_ORDER = { ai: 0, saas: 1, market: 2 };
+function prodName(p){ var h = p.querySelector('h3'); return h ? h.textContent.trim().toLowerCase() : ''; }
+function sortProducts(save){
+  var mode = prodSort.value;
+  var items = Array.prototype.slice.call(prods);
+  items.sort(function(a, b){
+    if(mode === 'name-asc') return prodName(a).localeCompare(prodName(b));
+    if(mode === 'name-desc') return prodName(b).localeCompare(prodName(a));
+    if(mode === 'cat'){
+      var d = (CAT_ORDER[a.getAttribute('data-cat')] || 0) - (CAT_ORDER[b.getAttribute('data-cat')] || 0);
+      return d !== 0 ? d : prodName(a).localeCompare(prodName(b));
+    }
+    return (+a.getAttribute('data-orig')) - (+b.getAttribute('data-orig'));
+  });
+  items.forEach(function(p){ bentoEl.appendChild(p); });
+  if(save){ try { localStorage.setItem('qy-prod-sort', mode); } catch (e) { /* storage unavailable */ } }
+  applyProductFilter();
+}
+prodSort.addEventListener('change', function(){ sortProducts(true); });
+(function initProdSort(){
+  var saved = null;
+  try { saved = localStorage.getItem('qy-prod-sort'); } catch (e) { /* storage unavailable */ }
+  if(saved === 'name-asc' || saved === 'name-desc' || saved === 'cat' || saved === 'featured'){
+    prodSort.value = saved;
+    if(saved !== 'featured') sortProducts(false);
+  }
+})();
+document.addEventListener('keydown', function(e){
+  if(e.key !== '/' || document.body.classList.contains('locked')) return;
+  var t = e.target;
+  if(t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+  e.preventDefault();
+  document.getElementById('products').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+  prodSearch.focus();
+});
 
 /* ---------- FAQ accordion — keyboard accessible, one open at a time ---------- */
 document.querySelectorAll('.faq-q').forEach(function(btn){
