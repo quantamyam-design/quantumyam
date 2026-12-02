@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Hritik Raj — BBA student from Muzaffarpur, now in Jalna, building five products in public. QMind, QTF359, Bachelors Point POS, Rentit and Traivora.">
+<meta property="og:title" content="QuantumYam · Hritik Raj">
+<meta property="og:description" content="Building in public. Five products, one BBA student, ₹25 crore of warehouse operations behind him.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23205C3F'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F5F0E6' text-anchor='middle'%3EQ%3C/text%3E%3C/svg%3E">
+<title>QuantumYam · Hritik Raj</title>
+<!--
+MINIMAL REDESIGN — 2 Dec 2026, after ByMayo (bymayo.co.uk), One Page Love.
+Structure borrowed from ByMayo only: narrow column, identity row, two-word
+statement hero joined by a rule, one short bio, ruled index lists under small
+mono labels, tiny footer. No text, image, brand or code copied from ByMayo —
+everything here is Hritik's own words and data, in the QuantumYam ledger
+identity (Bitter + Work Sans + JetBrains Mono; #F5F0E6 / #201A12 / #205C3F).
+Cut in this rebuild: services, skills table, testimonials, design-studio
+library, build notes, "how I build", "Inside QMind", "how a project works",
+FAQ, fresh/news, live web feed, ticker ribbon, sound system, guided tour,
+QUBI mascot, spinning Q/Y coin (now a small static Q mark), glass, dark mode.
+Kept: the login gate (demo ID quantumyam-hritik), the favicon, the facts.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ground:#F5F0E6; --surface:#FFFDF7; --ink:#201A12; --muted:#6E6252;
+  --line:#D9CEB8; --line-strong:#BFB294; --accent:#205C3F; --ochre:#9A6A12;
+  --sans:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Bitter",Georgia,serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--sans);
+  font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:rgba(32,92,63,.18);text-rendering:optimizeLegibility}
+body.locked{overflow:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+::selection{background:var(--accent);color:var(--ground)}
+
+/* Skip link */
+.skip-link{position:fixed;top:0;left:16px;z-index:300;transform:translateY(-110%);
+  background:var(--accent);color:var(--ground);padding:12px 20px;border-radius:0 0 6px 6px;
+  font-weight:600;text-decoration:none;transition:transform .15s ease}
+.skip-link:focus{transform:translateY(0)}
+/* While the login gate is up there is no content to skip to — keep keyboard
+   users on the gate fields instead of a link that scrolls behind the gate. */
+body.locked .skip-link{display:none}
+
+/* Narrow column — the whole page lives here */
+.wrap{max-width:640px;margin:0 auto;padding-left:20px;padding-right:20px}
+
+/* Header: identity left, three quiet links right */
+header{padding:calc(20px + env(safe-area-inset-top)) 0 0}
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.identity{display:flex;align-items:center;gap:12px;text-decoration:none;min-height:44px}
+.qmark{flex:none;width:40px;height:40px;background:var(--accent);color:var(--ground);
+  display:grid;place-items:center;font-family:var(--serif);font-weight:600;font-size:22px;line-height:1}
+.who{font-family:var(--mono);font-size:11px;line-height:1.5;letter-spacing:.08em;text-transform:uppercase}
+.who b{display:block;font-size:12px;letter-spacing:.1em;color:var(--ink)}
+.who span{color:var(--muted)}
+nav.topnav{display:flex;align-items:center;gap:4px;min-height:44px}
+nav.topnav a{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;padding:12px 10px;min-height:44px;display:inline-flex;align-items:center}
+nav.topnav a:hover{color:var(--accent)}
+
+/* Hero: statement, one line, one action */
+.hero{padding:88px 0 0}
+.hero h1{font-family:var(--serif);font-weight:600;margin:0;
+  font-size:clamp(42px,11vw,64px);line-height:1.08;letter-spacing:-.02em;
+  display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
+.hero h1 .rule{flex:1 1 48px;height:2px;background:var(--line-strong);min-width:48px}
+.hero h1 .accent{color:var(--accent)}
+.lead{margin:28px 0 0;font-size:19px;line-height:1.55;max-width:56ch}
+.lead strong{font-weight:600}
+.hero-action{display:inline-flex;align-items:center;gap:8px;margin-top:28px;min-height:44px;
+  font-weight:600;font-size:16px;color:var(--accent);text-decoration:none}
+.hero-action .arr{transition:transform .15s ease}
+.hero-action:hover .arr{transform:translateY(3px)}
+
+/* Sections */
+section{padding-top:96px;scroll-margin-top:24px}
+.label{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.rule-top{border:0;border-top:1px solid var(--line-strong);margin:0 0 4px}
+
+/* Ruled index rows — work + elsewhere share the pattern */
+.rows{list-style:none;margin:0;padding:0}
+.rows li{border-bottom:1px solid var(--line)}
+.row-link{display:flex;align-items:baseline;justify-content:space-between;gap:8px 20px;
+  flex-wrap:wrap;text-decoration:none;padding:20px 0;min-height:76px}
+.row-link:hover .row-name,.row-link:hover .row-meta{color:var(--accent)}
+.row-name{font-family:var(--serif);font-weight:600;font-size:20px;line-height:1.3}
+.row-desc{display:block;font-size:15px;line-height:1.5;color:var(--muted);margin-top:2px}
+.row-meta{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);white-space:nowrap}
+
+/* About */
+.about-text{margin:0 0 32px;font-size:18px;line-height:1.6;max-width:56ch}
+.facts{list-style:none;margin:0;padding:0}
+.facts li{display:flex;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line);min-height:44px}
+.facts .k{flex:none;width:64px;font-family:var(--mono);font-size:11px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.facts .v{font-size:16px;line-height:1.5}
+
+/* Contact */
+.contact-line{margin:0 0 32px;font-size:18px;line-height:1.6;max-width:56ch}
+
+/* Footer */
+footer{margin-top:96px;padding:0 0 calc(32px + env(safe-area-inset-bottom))}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  border-top:1px solid var(--line-strong);padding-top:20px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.foot .logout{background:none;border:0;padding:12px 0;min-height:44px;cursor:pointer;
+  font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--muted)}
+.foot .logout:hover{color:var(--accent)}
+
+/* Login gate — same demo login, restyled to the minimal page */
+.login-gate{position:fixed;inset:0;z-index:200;background:var(--ground);display:flex;
+  padding:calc(24px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));overflow-y:auto}
+.login-gate[hidden]{display:none}
+.login-card{width:100%;max-width:440px;margin:auto;background:var(--surface);
+  border:1px solid var(--line-strong);padding:32px 28px}
+.login-card h2{font-family:var(--serif);font-weight:600;font-size:26px;margin:16px 0 8px;letter-spacing:-.01em}
+.login-card .sub{margin:0 0 24px;font-size:15px;line-height:1.55;color:var(--muted)}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.field label .req{color:var(--accent)}
+.field input{width:100%;min-height:48px;padding:12px 14px;font:inherit;font-size:16px;color:var(--ink);
+  background:var(--ground);border:1px solid var(--line-strong);border-radius:6px}
+.field input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.login-err,.login-ok{display:none;font-size:14px;line-height:1.5;margin:0 0 16px}
+.login-err.show{display:block;color:#8F2F08}
+.login-ok.show{display:block;color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;
+  border-radius:6px;font:inherit;font-weight:600;font-size:16px;cursor:pointer;
+  border:1px solid var(--accent);background:var(--accent);color:var(--ground);width:100%}
+.btn:active{transform:scale(.98)}
+.demo-btn{display:block;width:100%;margin-top:12px;min-height:44px;background:none;border:0;cursor:pointer;
+  font:inherit;font-size:14px;font-weight:600;color:var(--accent);text-decoration:underline;
+  text-underline-offset:3px}
+.alert{display:flex;gap:12px;margin-top:20px;padding:14px;border:1px solid var(--line);border-radius:6px;
+  font-size:14px;line-height:1.55;color:var(--muted)}
+.alert svg{flex:none;width:20px;height:20px;margin-top:2px;color:var(--accent)}
+.alert p{margin:0}
+.alert .alert-title{font-weight:600;color:var(--ink);margin-bottom:2px}
+
+@media (max-width:480px){
+  .hero{padding-top:64px}
+  section{padding-top:72px}
+  .row-name{font-size:19px}
+  .facts li{gap:12px}
+  .facts .k{width:56px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+/* better-typography #3: wrap headings balanced, prose pretty */
+.hero h1{text-wrap:balance}
+.lead,.about-text,.contact-line,.row-desc{text-wrap:pretty}
+</style>
+</head>
+<body class="locked">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- LOGIN GATE -->
+<div class="login-gate" id="loginGate" role="dialog" aria-modal="true" aria-labelledby="login-h">
+  <form class="login-card" id="loginForm" novalidate>
+    <span class="qmark" aria-hidden="true">Q</span>
+    <h2 id="login-h">Sign in to QuantumYam</h2>
+    <p class="sub">A demo site. Sign in with the demo ID to look around — nothing to buy, no subscription.</p>
+    <div class="field">
+      <label for="loginId">QuantumYam ID <span class="req" aria-hidden="true">*</span></label>
+      <input id="loginId" name="loginId" type="text" autocomplete="username" placeholder="Your QuantumYam ID" aria-describedby="loginErr">
+    </div>
+    <div class="field">
+      <label for="loginPw">Password <span class="req" aria-hidden="true">*</span></label>
+      <input id="loginPw" name="loginPw" type="password" autocomplete="current-password" placeholder="Your password" aria-describedby="loginErr">
+    </div>
+    <p class="login-err" id="loginErr" role="alert"></p>
+    <p class="login-ok" id="loginOk" role="status"></p>
+    <button class="btn" type="submit">Sign in</button>
+    <button class="demo-btn" type="button" id="demoLoginBtn">Use demo login: fill both fields for me</button>
+    <div class="alert" role="note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 11v5"/></svg>
+      <div><p class="alert-title">Demo login</p><p class="alert-description">The demo ID is <b>quantumyam-hritik</b>. Tap “Use demo login” and it fills the ID and password for you, then press Sign in.</p></div>
+    </div>
+  </form>
+</div>
+
+<div class="wrap">
+  <header>
+    <div class="head">
+      <a class="identity" href="#top" aria-label="QuantumYam, back to top">
+        <span class="qmark" aria-hidden="true">Q</span>
+        <span class="who"><b>Hritik Raj</b><span>BBA student · Jalna</span></span>
+      </a>
+      <nav class="topnav" aria-label="Main navigation">
+        <a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <div class="hero" id="top">
+      <h1><span>Building</span><span class="rule" aria-hidden="true"></span><span class="accent">in&nbsp;public</span></h1>
+      <p class="lead">I am <strong>Hritik Raj, 21</strong> — a BBA student from Muzaffarpur, now in Jalna, building five products in public and moving to Delhi in February 2027 for an internship.</p>
+      <a class="hero-action" href="#work">See the work <span class="arr" aria-hidden="true">↓</span></a>
+    </div>
+
+    <!-- WORK -->
+    <section id="work" aria-labelledby="work-h">
+      <p class="label" id="work-h">Work</p>
+      <hr class="rule-top">
+      <ul class="rows">
+        <li><a class="row-link" href="https://qmind.pages.dev/">
+          <span><span class="row-name">QMind</span><span class="row-desc">Notes, clients and due dates in one place.</span></span>
+          <span class="row-meta">AI second brain ↗</span></a></li>
+        <li><a class="row-link" href="https://qtf359.pages.dev/">
+          <span><span class="row-name">QTF359</span><span class="row-desc">Free school learning, Classes 4–7 and 10, plus Navodaya prep.</span></span>
+          <span class="row-meta">Learning ↗</span></a></li>
+        <li><a class="row-link" href="https://bachelors-point-pos.pages.dev/">
+          <span><span class="row-name">Bachelors Point POS</span><span class="row-desc">Billing and KOTs for small restaurants.</span></span>
+          <span class="row-meta">Point of sale ↗</span></a></li>
+        <li><a class="row-link" href="https://rentit-73i.pages.dev/">
+          <span><span class="row-name">Rentit</span><span class="row-desc">Rent things from neighbours in Patna.</span></span>
+          <span class="row-meta">Marketplace ↗</span></a></li>
+        <li><a class="row-link" href="https://traivora.pages.dev/">
+          <span><span class="row-name">Traivora</span><span class="row-desc">Delhi car trips in one Honda Aura, priced per kilometre.</span></span>
+          <span class="row-meta">Travel ↗</span></a></li>
+      </ul>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" aria-labelledby="about-h">
+      <p class="label" id="about-h">About</p>
+      <hr class="rule-top">
+      <p class="about-text">Six months in warehouse and inventory operations at Reliance Solar — ₹25 crore of stock, 50+ SKUs, 98% accuracy. That counting habit is what every product here is built on.</p>
+      <ul class="facts">
+        <li><span class="k">Before</span><span class="v">Reliance Solar — warehouse &amp; inventory, 6 months</span></li>
+        <li><span class="k">Now</span><span class="v">BBA Retail Management, Jalna — class of 2028</span></li>
+        <li><span class="k">Next</span><span class="v">Delhi internship — February 2027</span></li>
+      </ul>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" aria-labelledby="contact-h">
+      <p class="label" id="contact-h">Contact</p>
+      <hr class="rule-top">
+      <p class="contact-line">Open to Business Analyst, Operations, MIS and Data Analyst internships in Delhi, February 2027.</p>
+      <ul class="rows">
+        <li><a class="row-link" href="https://github.com/quantamyam-design">
+          <span><span class="row-name">GitHub</span><span class="row-desc">All six sites, in the open.</span></span>
+          <span class="row-meta">quantamyam-design ↗</span></a></li>
+        <li><a class="row-link" href="https://www.instagram.com/quantumyam/">
+          <span><span class="row-name">Instagram</span><span class="row-desc">Building in public, one post at a time.</span></span>
+          <span class="row-meta">@quantumyam ↗</span></a></li>
+        <li><a class="row-link" href="https://x.com/QuantumYam">
+          <span><span class="row-name">X</span><span class="row-desc">Notes from the build.</span></span>
+          <span class="row-meta">@QuantumYam ↗</span></a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot">
+      <span>© 2026 QuantumYam</span>
+      <span>Jalna → Delhi</span>
+      <button class="logout" id="logoutBtn" type="button">Log out</button>
+    </div>
+  </footer>
+</div>
+
+<script>
+/* ---------- Login gate (in-session only — nothing is stored) ---------- */
+var LOGIN_ID = 'quantumyam-hritik';
+var LOGIN_PW = 'QuantumYam@2026Free';
+var loginGate = document.getElementById('loginGate');
+var loginForm = document.getElementById('loginForm');
+var loginIdInput = document.getElementById('loginId');
+var loginPwInput = document.getElementById('loginPw');
+var loginErr = document.getElementById('loginErr');
+var loginOk = document.getElementById('loginOk');
+function clearLoginMsgs(){
+  loginErr.classList.remove('show'); loginErr.textContent = '';
+  loginOk.classList.remove('show'); loginOk.textContent = '';
+}
+function showLoginError(msg){
+  loginErr.textContent = msg;
+  loginErr.classList.add('show');
+}
+document.getElementById('demoLoginBtn').addEventListener('click', function(){
+  loginIdInput.value = LOGIN_ID;
+  loginPwInput.value = LOGIN_PW;
+  clearLoginMsgs();
+  loginPwInput.focus();
+});
+loginForm.addEventListener('submit', function(e){
+  e.preventDefault();
+  var id = loginIdInput.value.trim();
+  var pw = loginPwInput.value;
+  if(!id || !pw){
+    showLoginError('Please enter both your QuantumYam ID and password. Tip: use the demo login button to fill both fields.');
+    (!id ? loginIdInput : loginPwInput).focus();
+    return;
+  }
+  if(id !== LOGIN_ID || pw !== LOGIN_PW){
+    showLoginError('That ID and password do not match. Check the hint below the form. The demo ID is quantumyam-hritik. Or use the demo login button.');
+    loginPwInput.value = '';
+    loginPwInput.focus();
+    return;
+  }
+  clearLoginMsgs();
+  loginOk.textContent = 'Signed in.';
+  loginOk.classList.add('show');
+  /* Let the success message be seen before the gate closes. */
+  setTimeout(function(){
+    document.body.classList.remove('locked');
+    loginGate.setAttribute('hidden', '');
+    window.scrollTo(0, 0);
+    var mainEl = document.getElementById('main');
+    if(mainEl){ mainEl.setAttribute('tabindex', '-1'); mainEl.focus({ preventScroll: true }); }
+  }, 900);
+});
+function doLogout(){
+  loginIdInput.value = '';
+  loginPwInput.value = '';
+  clearLoginMsgs();
+  document.body.classList.add('locked');
+  loginGate.removeAttribute('hidden');
+  window.scrollTo(0, 0);
+  loginIdInput.focus();
+}
+document.getElementById('logoutBtn').addEventListener('click', doLogout);
+loginIdInput.focus();
+</script>
+</body>
+</html>
